@@ -1,0 +1,184 @@
+/**
+ * Sample Module - Main Stylesheet
+ * Perfex CRM Module Boilerplate
+ * Version: 1.0.0
+ */
+
+/* ============================================================================
+   CSS VARIABLES / DESIGN TOKENS
+   ============================================================================ */
+:root {
+    --sm-primary: #4a90d9;
+    --sm-primary-hover: #357abd;
+    --sm-success: #84c529;
+    --sm-warning: #ff9800;
+    --sm-danger: #fc2d42;
+    --sm-info: #03a9f4;
+    --sm-muted: #888888;
+    --sm-border: #e0e0e0;
+    --sm-bg-light: #f8f9fa;
+    --sm-radius: 8px;
+    --sm-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    --sm-transition: all 0.3s ease;
+}
+
+/* ============================================================================
+   LAYOUT STYLES
+   ============================================================================ */
+.sample-module-dashboard .widget {
+    border-radius: var(--sm-radius);
+    transition: var(--sm-transition);
+}
+
+.sample-module-dashboard .widget:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sm-shadow);
+}
+
+/* ============================================================================
+   CARDS & PANELS
+   ============================================================================ */
+.sample-module-card {
+    background: #fff;
+    border: 1px solid var(--sm-border);
+    border-radius: var(--sm-radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: var(--sm-transition);
+}
+
+.sample-module-card:hover {
+    box-shadow: var(--sm-shadow);
+}
+
+.sample-module-card-header {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--sm-border);
+}
+
+/* ============================================================================
+   STATUS & PRIORITY BADGES
+   ============================================================================ */
+.sample-module-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.sample-module-badge-active { background: var(--sm-success); color: #fff; }
+.sample-module-badge-inactive { background: var(--sm-muted); color: #fff; }
+.sample-module-badge-pending { background: var(--sm-warning); color: #fff; }
+.sample-module-badge-high { background: var(--sm-danger); color: #fff; }
+
+/* ============================================================================
+   ACTIVITY FEED
+   ============================================================================ */
+.activity-feed {
+    padding: 0;
+    list-style: none;
+}
+
+.activity-feed .feed-item {
+    position: relative;
+    padding: 15px 0 15px 30px;
+    border-left: 2px solid var(--sm-border);
+}
+
+.activity-feed .feed-item:before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 18px;
+    width: 10px;
+    height: 10px;
+    background: var(--sm-primary);
+    border-radius: 50%;
+}
+
+.activity-feed .feed-item .date {
+    display: block;
+    font-size: 11px;
+    color: var(--sm-muted);
+    margin-bottom: 5px;
+}
+
+/* ============================================================================
+   STATISTICS WIDGETS
+   ============================================================================ */
+.sample-module-stat-widget {
+    text-align: center;
+    padding: 25px 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border-radius: var(--sm-radius);
+}
+
+.sample-module-stat-widget .stat-number {
+    font-size: 36px;
+    font-weight: 700;
+    display: block;
+}
+
+.sample-module-stat-widget .stat-label {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* ============================================================================
+   FORM ENHANCEMENTS
+   ============================================================================ */
+.sample-module-form .form-group label {
+    font-weight: 600;
+    color: #333;
+}
+
+.sample-module-form .form-control:focus {
+    border-color: var(--sm-primary);
+    box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.1);
+}
+
+/* ============================================================================
+   TABLE STYLES
+   ============================================================================ */
+.sample-module-table th {
+    background: var(--sm-bg-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.sample-module-table tr:hover {
+    background: rgba(74, 144, 217, 0.05);
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sample-module-fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 768px) {
+    .sample-module-stat-widget .stat-number {
+        font-size: 28px;
+    }
+    
+    .sample-module-card {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,70 @@
+name: Generate Perfex CRM Module
+
+on:
+  workflow_dispatch:
+    inputs:
+      module_name:
+        description: 'Module name (snake_case, e.g., inventory_manager)'
+        required: true
+        type: string
+      author:
+        description: 'Author name'
+        required: false
+        default: 'Developer'
+        type: string
+      description:
+        description: 'Module description'
+        required: false
+        default: 'A custom Perfex CRM module'
+        type: string
+      with_client:
+        description: 'Include client area?'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          
+      - name: Create modules directory
+        run: mkdir -p generator/modules
+        
+      - name: Generate module
+        run: |
+          php generator/create_module.php \
+            --name="${{ inputs.module_name }}" \
+            --author="${{ inputs.author }}" \
+            --description="${{ inputs.description }}" \
+            ${{ inputs.with_client && '--with-client' || '' }}
+            
+      - name: Create ZIP artifact
+        run: |
+          cd generator/modules
+          zip -r "${{ inputs.module_name }}.zip" "${{ inputs.module_name }}"
+          
+      - name: Upload module artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.module_name }}-module
+          path: generator/modules/${{ inputs.module_name }}.zip
+          retention-days: 30
+          
+      - name: Create summary
+        run: |
+          echo "## 🎉 Module Generated Successfully!" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Module Name:** ${{ inputs.module_name }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Author:** ${{ inputs.author }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Description:** ${{ inputs.description }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Download the artifact from the Actions summary page." >> $GITHUB_STEP_SUMMARY

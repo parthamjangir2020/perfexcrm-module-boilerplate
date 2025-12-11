@@ -1,0 +1,72 @@
+{
+    "name": "perfexcrm-module-boilerplate",
+    "version": "1.0.0",
+    "description": "Comprehensive Perfex CRM 3.4.0 Module Development Boilerplate with AI Agent Support",
+    "keywords": [
+        "perfexcrm",
+        "perfex",
+        "crm",
+        "module",
+        "boilerplate",
+        "codeigniter",
+        "php",
+        "ai-agent",
+        "claude",
+        "github-copilot"
+    ],
+    "homepage": "https://github.com/yourusername/perfexcrm-module-boilerplate",
+    "license": "MIT",
+    "author": {
+        "name": "Your Name",
+        "email": "your.email@example.com",
+        "url": "https://yourwebsite.com"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/yourusername/perfexcrm-module-boilerplate.git"
+    },
+    "support": {
+        "docs": "https://github.com/yourusername/perfexcrm-module-boilerplate#readme",
+        "issues": "https://github.com/yourusername/perfexcrm-module-boilerplate/issues"
+    },
+    "scripts": {
+        "create-module": "php generator/create_module.php",
+        "test": "echo 'No tests configured'"
+    },
+    "require": {
+        "php": ">=8.1"
+    },
+    "perfex": {
+        "min_version": "3.4.0",
+        "max_version": "3.x"
+    },
+    "module_template": {
+        "structure": [
+            "{module_name}/{module_name}.php",
+            "{module_name}/install.php",
+            "{module_name}/uninstall.php",
+            "{module_name}/config.php",
+            "{module_name}/controllers/{Module_name}.php",
+            "{module_name}/controllers/{Module_name}_client.php",
+            "{module_name}/models/{Module_name}_model.php",
+            "{module_name}/helpers/{module_name}_helper.php",
+            "{module_name}/language/english/{module_name}_lang.php",
+            "{module_name}/views/admin/dashboard.php",
+            "{module_name}/views/admin/list.php",
+            "{module_name}/views/admin/form.php",
+            "{module_name}/views/admin/settings.php",
+            "{module_name}/views/client/index.php",
+            "{module_name}/views/tables/items_table.php",
+            "{module_name}/assets/css/{module_name}.css",
+            "{module_name}/assets/js/{module_name}.js"
+        ],
+        "naming_conventions": {
+            "module_folder": "snake_case",
+            "constants": "UPPER_SNAKE_CASE with _MODULE_NAME suffix",
+            "classes": "Ucfirst_snake_case",
+            "functions": "snake_case with module prefix",
+            "database_tables": "db_prefix() + module_name + _entity",
+            "options": "module_name + _setting_name"
+        }
+    }
+}
